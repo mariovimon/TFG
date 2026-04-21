@@ -1,0 +1,79 @@
+<Window x:Class="SpotifyTFG.RegisterDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Crear cuenta" Height="400" Width="400"
+        Background="#121212" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Resources>
+        <Style x:Key="DarkTextBox" TargetType="TextBox">
+            <Setter Property="Background"      Value="#2A2A2A"/>
+            <Setter Property="Foreground"      Value="#FFFFFF"/>
+            <Setter Property="BorderBrush"     Value="#535353"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"         Value="10,8"/>
+            <Setter Property="FontSize"        Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#1DB954"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="DarkPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Background"      Value="#2A2A2A"/>
+            <Setter Property="Foreground"      Value="#FFFFFF"/>
+            <Setter Property="BorderBrush"     Value="#535353"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding"         Value="10,8"/>
+            <Setter Property="FontSize"        Value="14"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="40">
+        <TextBlock Text="Crear cuenta" FontSize="24" FontWeight="Bold"
+                   Foreground="#FFFFFF" HorizontalAlignment="Center" Margin="0,0,0,24"/>
+
+        <TextBlock Text="Nombre" Foreground="#B3B3B3" FontSize="12" Margin="0,0,0,4"/>
+        <TextBox x:Name="TxtNombre" Style="{StaticResource DarkTextBox}" Margin="0,0,0,12"/>
+
+        <TextBlock Text="Email" Foreground="#B3B3B3" FontSize="12" Margin="0,0,0,4"/>
+        <TextBox x:Name="TxtEmail" Style="{StaticResource DarkTextBox}" Margin="0,0,0,12"/>
+
+        <TextBlock Text="Contraseña" Foreground="#B3B3B3" FontSize="12" Margin="0,0,0,4"/>
+        <PasswordBox x:Name="TxtPassword" Style="{StaticResource DarkPasswordBox}" Margin="0,0,0,20"/>
+
+        <Button Content="Crear cuenta" Click="BtnRegister_Click"
+                Height="44" FontSize="14" FontWeight="Bold"
+                Cursor="Hand" Background="#1DB954" Foreground="#000000"
+                BorderThickness="0">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="22">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#1ED760"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <TextBlock x:Name="TxtError" Foreground="#E74C3C" FontSize="12"
+                   HorizontalAlignment="Center" Margin="0,12,0,0"
+                   TextWrapping="Wrap" Visibility="Collapsed"/>
+    </StackPanel>
+</Window>
